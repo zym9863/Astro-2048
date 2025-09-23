@@ -1,6 +1,5 @@
 [🇺🇸 English Version](README_EN.md)
 # Astro 2048
-# Astro 2048
 
 一个使用 Astro 框架开发的经典 2048 数字拼图游戏。
 
