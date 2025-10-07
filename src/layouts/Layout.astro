@@ -1,12 +1,23 @@
+---
+import { languages, defaultLang, t } from '../i18n';
+
+interface Props {
+	lang?: string;
+}
+
+const { lang = defaultLang } = Astro.props;
+const title = t(lang, 'game.title');
+---
+
 <!doctype html>
-<html lang="zh-CN">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>2048 Game</title>
+		<title>{title} Game</title>
 		
 		<!-- PWA配置 -->
 		<link rel="manifest" href="/manifest.json" />
@@ -28,6 +39,19 @@
 		<meta name="msapplication-TileImage" content="/icons/icon-144x144.png" />
 	</head>
 	<body>
+		<!-- 语言切换器 -->
+		<div class="language-switcher">
+			{Object.entries(languages).map(([code, name]) => (
+				<a 
+					href={`/${code}`} 
+					class={code === lang ? 'active' : ''}
+					aria-label={`${t(lang, 'common.switchLanguage')}: ${name}`}
+				>
+					{name}
+				</a>
+			))}
+		</div>
+		
 		<div class="main-container">
 			<slot />
 		</div>
@@ -53,4 +77,37 @@
 <style>
 	/* Import global styles that include fonts, resets, and background */
 	@import '../styles/global.css';
+	
+	/* 语言切换器样式 */
+	.language-switcher {
+		position: fixed;
+		top: 20px;
+		right: 20px;
+		display: flex;
+		gap: 10px;
+		z-index: 1000;
+		background: rgba(255, 255, 255, 0.9);
+		padding: 8px 12px;
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	}
+	
+	.language-switcher a {
+		text-decoration: none;
+		color: #776e65;
+		font-weight: bold;
+		padding: 5px 10px;
+		border-radius: 4px;
+		transition: all 0.2s;
+	}
+	
+	.language-switcher a:hover {
+		background: #f2b179;
+		color: #f9f6f2;
+	}
+	
+	.language-switcher a.active {
+		background: #8f7a66;
+		color: #f9f6f2;
+	}
 </style>

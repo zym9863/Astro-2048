@@ -1,0 +1,35 @@
+{
+  "game": {
+    "title": "2048",
+    "score": "分数",
+    "best": "最佳",
+    "newGame": "新游戏",
+    "undo": "撤销",
+    "redo": "重做",
+    "explanation": "合并相同的数字,达到 <strong>2048 方块!</strong>",
+    "howToPlay": "如何玩:",
+    "howToPlayText": "使用<strong>方向键</strong>移动方块。当两个相同数字的方块碰撞时,它们会<strong>合并成一个!</strong>",
+    "shortcuts": "<strong>快捷键:</strong> Ctrl+Z 撤销, Ctrl+Y 重做。<strong>移动端:</strong> 滑动移动方块。",
+    "gameOver": "游戏结束!",
+    "gameOverMessage": "没有可用的移动了!",
+    "tryAgain": "再试一次",
+    "keepPlaying": "继续玩",
+    "youWin": "你赢了!",
+    "youWinMessage": "恭喜!你达到了 2048!",
+    "ariaLabels": {
+      "game": "2048 游戏",
+      "score": "当前分数",
+      "best": "最佳分数",
+      "board": "游戏棋盘",
+      "instructions": "游戏说明",
+      "newGame": "开始新游戏",
+      "undo": "撤销上一步 (Ctrl+Z)",
+      "redo": "重做上一步 (Ctrl+Y)",
+      "position": "位置 {row},{col}"
+    }
+  },
+  "common": {
+    "language": "语言",
+    "switchLanguage": "切换语言"
+  }
+}

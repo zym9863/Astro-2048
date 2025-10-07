@@ -1,0 +1,978 @@
+---
+import { defaultLang, t } from '../i18n';
+
+interface Props {
+	lang?: string;
+}
+
+const { lang = defaultLang } = Astro.props;
+---
+
+<section class="game" role="application" aria-label={t(lang, 'game.ariaLabels.game')}>
+  <div class="game__header">
+    <h1 class="game__title">{t(lang, 'game.title')}</h1>
+    <div class="game__scores">
+      <div class="game__score" role="region" aria-label={t(lang, 'game.ariaLabels.score')}>
+        <div class="game__score-title">{t(lang, 'game.score')}</div>
+        <div class="game__score-value" aria-live="polite">0</div>
+      </div>
+      <div class="game__score" role="region" aria-label={t(lang, 'game.ariaLabels.best')}>
+        <div class="game__score-title">{t(lang, 'game.best')}</div>
+        <div class="game__best-score-value" aria-live="polite">0</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="game__explanation">
+    <p set:html={t(lang, 'game.explanation')} />
+  </div>
+  
+  <div class="game__board" role="grid" aria-label={t(lang, 'game.ariaLabels.board')} aria-describedby="game-instructions">
+    <div class="game__board-row" id="row-0" role="row">
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '1', col: '1'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '1', col: '2'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '1', col: '3'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '1', col: '4'})}></div>
+    </div>
+    <div class="game__board-row" id="row-1" role="row">
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '2', col: '1'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '2', col: '2'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '2', col: '3'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '2', col: '4'})}></div>
+    </div>
+    <div class="game__board-row" id="row-2" role="row">
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '3', col: '1'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '3', col: '2'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '3', col: '3'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '3', col: '4'})}></div>
+    </div>
+    <div class="game__board-row" id="row-3" role="row">
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '4', col: '1'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '4', col: '2'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '4', col: '3'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '4', col: '4'})}></div>
+    </div>
+  </div>
+  
+  <div id="game-instructions" class="game__explanation">
+    <p><strong set:html={t(lang, 'game.howToPlay')} /> <span set:html={t(lang, 'game.howToPlayText')} /></p>
+    <p set:html={t(lang, 'game.shortcuts')} />
+  </div>
+  
+  <div class="game__controls">
+    <button class="game__undo-button" disabled aria-label={t(lang, 'game.ariaLabels.undo')}>{t(lang, 'game.undo')}</button>
+    <button class="game__restart-button" aria-label={t(lang, 'game.ariaLabels.newGame')}>{t(lang, 'game.newGame')}</button>
+    <button class="game__redo-button" disabled aria-label={t(lang, 'game.ariaLabels.redo')}>{t(lang, 'game.redo')}</button>
+  </div>
+</section>
+
+<style>
+  /* Import the modernized tile styles */
+  @import '../styles/tiles.css';
+  
+  .game {
+    width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: var(--font-family-primary);
+  }
+  
+  .game__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .game__title {
+    font-size: 80px;
+    font-weight: bold;
+    margin: 0;
+    color: var(--color-text-dark);
+  }
+  
+  .game__scores {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .game__score {
+    background: var(--color-board);
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 100px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  .game__score-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-tile-2);
+    text-transform: uppercase;
+  }
+  
+  .game__score-value,
+  .game__best-score-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-text-light);
+  }
+  
+  .game__explanation {
+    margin-bottom: 20px;
+    color: var(--color-text-dark);
+  }
+  
+  .game__board {
+    background: var(--color-board);
+    border-radius: 8px;
+    padding: 10px;
+    position: relative;
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  .game__board-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .game__board-row:last-child {
+    margin-bottom: 0;
+  }
+  
+  .game__cell {
+    width: 100px;
+    height: 100px;
+    background: var(--color-cell-empty);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: var(--color-text-dark);
+    border-radius: 8px;
+  }
+  
+  .game__restart-button {
+    background: var(--color-button-bg);
+    color: var(--color-button-text);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  .game__restart-button:hover {
+    background: var(--color-button-bg-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  .game__controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  
+  .game__undo-button,
+  .game__redo-button {
+    background: var(--color-button-bg);
+    color: var(--color-button-text);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    min-width: 80px;
+  }
+  
+  .game__undo-button:hover:not(:disabled),
+  .game__redo-button:hover:not(:disabled) {
+    background: var(--color-button-bg-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  .game__undo-button:disabled,
+  .game__redo-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+    background: var(--color-button-bg);
+  }
+
+  /* Responsive styles */
+  @media (max-width: 550px) {
+    .game {
+      width: 100%;
+      padding: 10px;
+    }
+    
+    .game__title {
+      font-size: 50px;
+    }
+    
+    .game__score {
+      min-width: 70px;
+      padding: 8px 10px;
+    }
+    
+    .game__score-title {
+      font-size: 12px;
+    }
+    
+    .game__score-value,
+    .game__best-score-value {
+      font-size: 18px;
+    }
+    
+    .game__cell {
+      width: calc((100vw - 70px) / 4);
+      height: calc((100vw - 70px) / 4);
+      font-size: calc((100vw - 70px) / 10);
+    }
+    
+    .game__explanation {
+      font-size: 14px;
+    }
+    
+    .game__restart-button {
+      font-size: 16px;
+      padding: 8px 16px;
+    }
+    
+    .game__undo-button,
+    .game__redo-button {
+      font-size: 14px;
+      padding: 8px 12px;
+      min-width: 60px;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * 2048 游戏逻辑
+   * 包含游戏板管理、方块移动、合并逻辑等核心功能
+   */
+  
+  // 游戏常量
+  const BOARD_SIZE = 4;
+  const TILE_VALUES = [2, 4];
+  const WINNING_TILE = 2048;
+  
+  // 动画时长 (毫秒)
+  const ANIMATION_DURATION = 150;
+  
+  // 游戏状态类型定义
+  interface Tile {
+    value: number;
+    row: number;
+    col: number;
+    id: string;
+    isNew?: boolean;
+    isMerged?: boolean;
+  }
+  
+  interface GameState {
+    board: (Tile | null)[][];
+    score: number;
+  }
+  
+  interface Move {
+    board: (Tile | null)[][];
+    score: number;
+  }
+  
+  // 本地存储键名
+  const STORAGE_KEYS = {
+    GAME_STATE: 'astro-2048-game-state',
+    BEST_SCORE: 'astro-2048-best-score',
+    HISTORY: 'astro-2048-history',
+    FUTURE: 'astro-2048-future'
+  };
+  
+  // 游戏状态变量
+  let board: (Tile | null)[][] = [];
+  let tiles: Tile[] = [];
+  let tileIdCounter = 0;
+  let score = 0;
+  let bestScore = 0;
+  let moveHistory: Move[] = [];
+  let moveFuture: Move[] = [];
+  let isAnimating = false;
+  let hasWon = false;
+  
+  // DOM 元素引用
+  let gameBoard: HTMLElement;
+  let scoreElement: HTMLElement;
+  let bestScoreElement: HTMLElement;
+  let restartButton: HTMLElement;
+  let undoButton: HTMLElement;
+  let redoButton: HTMLElement;
+  
+  /**
+   * 初始化游戏
+   */
+  function initGame() {
+    // 获取 DOM 元素
+    gameBoard = document.querySelector('.game__board') as HTMLElement;
+    scoreElement = document.querySelector('.game__score-value') as HTMLElement;
+    bestScoreElement = document.querySelector('.game__best-score-value') as HTMLElement;
+    restartButton = document.querySelector('.game__restart-button') as HTMLElement;
+    undoButton = document.querySelector('.game__undo-button') as HTMLElement;
+    redoButton = document.querySelector('.game__redo-button') as HTMLElement;
+    
+    // 加载保存的游戏状态
+    loadGameState();
+    
+    // 如果没有保存的游戏,开始新游戏
+    if (tiles.length === 0) {
+      startNewGame();
+    } else {
+      renderBoard();
+      updateScore();
+    }
+    
+    // 绑定事件监听器
+    setupEventListeners();
+  }
+  
+  /**
+   * 设置事件监听器
+   */
+  function setupEventListeners() {
+    // 键盘事件
+    document.addEventListener('keydown', handleKeyPress);
+    
+    // 触摸事件（用于移动设备）
+    let touchStartX = 0;
+    let touchStartY = 0;
+    
+    gameBoard.addEventListener('touchstart', (e: TouchEvent) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    
+    gameBoard.addEventListener('touchend', (e: TouchEvent) => {
+      if (isAnimating) return;
+      
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+      
+      const deltaX = touchEndX - touchStartX;
+      const deltaY = touchEndY - touchStartY;
+      
+      const minSwipeDistance = 30;
+      
+      if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        // 水平滑动
+        if (Math.abs(deltaX) > minSwipeDistance) {
+          if (deltaX > 0) {
+            move('right');
+          } else {
+            move('left');
+          }
+        }
+      } else {
+        // 垂直滑动
+        if (Math.abs(deltaY) > minSwipeDistance) {
+          if (deltaY > 0) {
+            move('down');
+          } else {
+            move('up');
+          }
+        }
+      }
+    }, { passive: true });
+    
+    // 按钮事件
+    restartButton.addEventListener('click', confirmRestart);
+    undoButton.addEventListener('click', undo);
+    redoButton.addEventListener('click', redo);
+  }
+  
+  /**
+   * 处理键盘按键
+   */
+  function handleKeyPress(e: KeyboardEvent) {
+    if (isAnimating) return;
+    
+    // Ctrl+Z: 撤销
+    if (e.ctrlKey && e.key === 'z') {
+      e.preventDefault();
+      undo();
+      return;
+    }
+    
+    // Ctrl+Y: 重做
+    if (e.ctrlKey && e.key === 'y') {
+      e.preventDefault();
+      redo();
+      return;
+    }
+    
+    // 方向键
+    switch (e.key) {
+      case 'ArrowUp':
+        e.preventDefault();
+        move('up');
+        break;
+      case 'ArrowDown':
+        e.preventDefault();
+        move('down');
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        move('left');
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        move('right');
+        break;
+    }
+  }
+  
+  /**
+   * 开始新游戏
+   */
+  function startNewGame() {
+    // 重置游戏状态
+    board = createEmptyBoard();
+    tiles = [];
+    tileIdCounter = 0;
+    score = 0;
+    moveHistory = [];
+    moveFuture = [];
+    hasWon = false;
+    
+    // 添加初始方块
+    addRandomTile();
+    addRandomTile();
+    
+    // 更新显示
+    renderBoard();
+    updateScore();
+    updateUndoRedoButtons();
+    saveGameState();
+  }
+  
+  /**
+   * 确认重新开始
+   */
+  function confirmRestart() {
+    if (tiles.length > 0 && confirm('确定要重新开始吗?')) {
+      startNewGame();
+    }
+  }
+  
+  /**
+   * 创建空游戏板
+   */
+  function createEmptyBoard(): (Tile | null)[][] {
+    return Array(BOARD_SIZE).fill(null).map(() => Array(BOARD_SIZE).fill(null));
+  }
+  
+  /**
+   * 添加随机方块
+   */
+  function addRandomTile() {
+    const emptyCells: {row: number, col: number}[] = [];
+    
+    // 找到所有空单元格
+    for (let row = 0; row < BOARD_SIZE; row++) {
+      for (let col = 0; col < BOARD_SIZE; col++) {
+        if (board[row][col] === null) {
+          emptyCells.push({row, col});
+        }
+      }
+    }
+    
+    if (emptyCells.length === 0) return;
+    
+    // 随机选择一个空单元格
+    const {row, col} = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    
+    // 随机选择方块值 (2 或 4, 90%概率是2)
+    const value = Math.random() < 0.9 ? 2 : 4;
+    
+    // 创建新方块
+    const tile: Tile = {
+      value,
+      row,
+      col,
+      id: `tile-${tileIdCounter++}`,
+      isNew: true
+    };
+    
+    board[row][col] = tile;
+    tiles.push(tile);
+  }
+  
+  /**
+   * 移动方块
+   */
+  function move(direction: 'up' | 'down' | 'left' | 'right') {
+    if (isAnimating) return;
+    
+    // 保存当前状态用于撤销
+    saveCurrentState();
+    
+    const oldBoard = JSON.stringify(board);
+    
+    // 根据方向移动
+    switch (direction) {
+      case 'up':
+        moveUp();
+        break;
+      case 'down':
+        moveDown();
+        break;
+      case 'left':
+        moveLeft();
+        break;
+      case 'right':
+        moveRight();
+        break;
+    }
+    
+    // 检查是否有变化
+    if (oldBoard === JSON.stringify(board)) {
+      // 没有变化,恢复历史记录
+      moveHistory.pop();
+      return;
+    }
+    
+    // 清空重做历史
+    moveFuture = [];
+    
+    // 添加新方块
+    isAnimating = true;
+    setTimeout(() => {
+      addRandomTile();
+      renderBoard();
+      isAnimating = false;
+      
+      // 检查游戏状态
+      checkGameState();
+      
+      // 保存游戏状态
+      saveGameState();
+      updateUndoRedoButtons();
+    }, ANIMATION_DURATION);
+    
+    // 更新显示
+    renderBoard();
+    updateScore();
+  }
+  
+  /**
+   * 向上移动
+   */
+  function moveUp() {
+    for (let col = 0; col < BOARD_SIZE; col++) {
+      const column: (Tile | null)[] = [];
+      
+      // 收集该列的所有方块
+      for (let row = 0; row < BOARD_SIZE; row++) {
+        if (board[row][col] !== null) {
+          column.push(board[row][col]);
+        }
+      }
+      
+      // 合并相同的方块
+      const merged = mergeColumn(column);
+      
+      // 更新棋盘
+      for (let row = 0; row < BOARD_SIZE; row++) {
+        board[row][col] = merged[row] || null;
+        if (merged[row]) {
+          merged[row]!.row = row;
+          merged[row]!.col = col;
+        }
+      }
+    }
+  }
+  
+  /**
+   * 向下移动
+   */
+  function moveDown() {
+    for (let col = 0; col < BOARD_SIZE; col++) {
+      const column: (Tile | null)[] = [];
+      
+      // 收集该列的所有方块 (从下往上)
+      for (let row = BOARD_SIZE - 1; row >= 0; row--) {
+        if (board[row][col] !== null) {
+          column.push(board[row][col]);
+        }
+      }
+      
+      // 合并相同的方块
+      const merged = mergeColumn(column);
+      
+      // 更新棋盘
+      for (let row = BOARD_SIZE - 1, i = 0; row >= 0; row--, i++) {
+        board[row][col] = merged[i] || null;
+        if (merged[i]) {
+          merged[i]!.row = row;
+          merged[i]!.col = col;
+        }
+      }
+    }
+  }
+  
+  /**
+   * 向左移动
+   */
+  function moveLeft() {
+    for (let row = 0; row < BOARD_SIZE; row++) {
+      const rowTiles: (Tile | null)[] = [];
+      
+      // 收集该行的所有方块
+      for (let col = 0; col < BOARD_SIZE; col++) {
+        if (board[row][col] !== null) {
+          rowTiles.push(board[row][col]);
+        }
+      }
+      
+      // 合并相同的方块
+      const merged = mergeColumn(rowTiles);
+      
+      // 更新棋盘
+      for (let col = 0; col < BOARD_SIZE; col++) {
+        board[row][col] = merged[col] || null;
+        if (merged[col]) {
+          merged[col]!.row = row;
+          merged[col]!.col = col;
+        }
+      }
+    }
+  }
+  
+  /**
+   * 向右移动
+   */
+  function moveRight() {
+    for (let row = 0; row < BOARD_SIZE; row++) {
+      const rowTiles: (Tile | null)[] = [];
+      
+      // 收集该行的所有方块 (从右往左)
+      for (let col = BOARD_SIZE - 1; col >= 0; col--) {
+        if (board[row][col] !== null) {
+          rowTiles.push(board[row][col]);
+        }
+      }
+      
+      // 合并相同的方块
+      const merged = mergeColumn(rowTiles);
+      
+      // 更新棋盘
+      for (let col = BOARD_SIZE - 1, i = 0; col >= 0; col--, i++) {
+        board[row][col] = merged[i] || null;
+        if (merged[i]) {
+          merged[i]!.row = row;
+          merged[i]!.col = col;
+        }
+      }
+    }
+  }
+  
+  /**
+   * 合并一列/行的方块
+   */
+  function mergeColumn(tiles: (Tile | null)[]): (Tile | null)[] {
+    const result: (Tile | null)[] = [];
+    let i = 0;
+    
+    while (i < tiles.length) {
+      const current = tiles[i];
+      const next = tiles[i + 1];
+      
+      // 重置合并标记
+      if (current) current.isMerged = false;
+      
+      // 如果当前方块和下一个方块值相同,合并它们
+      if (current && next && current.value === next.value) {
+        const mergedTile: Tile = {
+          ...current,
+          value: current.value * 2,
+          isMerged: true
+        };
+        
+        result.push(mergedTile);
+        score += mergedTile.value;
+        
+        // 从tiles数组中移除被合并的方块
+        const nextIndex = this.tiles?.findIndex((t: Tile) => t.id === next.id);
+        if (nextIndex !== -1) {
+          this.tiles?.splice(nextIndex, 1);
+        }
+        
+        i += 2;
+      } else {
+        result.push(current);
+        i++;
+      }
+    }
+    
+    return result;
+  }
+  
+  /**
+   * 渲染游戏板
+   */
+  function renderBoard() {
+    // 清除现有方块
+    const existingTiles = gameBoard.querySelectorAll('.tile');
+    existingTiles.forEach(tile => tile.remove());
+    
+    // 重建tiles数组
+    tiles = [];
+    for (let row = 0; row < BOARD_SIZE; row++) {
+      for (let col = 0; col < BOARD_SIZE; col++) {
+        if (board[row][col] !== null) {
+          tiles.push(board[row][col]!);
+        }
+      }
+    }
+    
+    // 渲染所有方块
+    tiles.forEach(tile => {
+      const tileElement = document.createElement('div');
+      tileElement.classList.add('tile', `tile--${tile.value}`);
+      tileElement.textContent = tile.value.toString();
+      tileElement.style.setProperty('--row', tile.row.toString());
+      tileElement.style.setProperty('--col', tile.col.toString());
+      
+      if (tile.isNew) {
+        tileElement.classList.add('tile--new');
+        tile.isNew = false;
+      }
+      
+      if (tile.isMerged) {
+        tileElement.classList.add('tile--merged');
+        setTimeout(() => {
+          tile.isMerged = false;
+        }, ANIMATION_DURATION);
+      }
+      
+      gameBoard.appendChild(tileElement);
+    });
+  }
+  
+  /**
+   * 更新分数显示
+   */
+  function updateScore() {
+    scoreElement.textContent = score.toString();
+    
+    if (score > bestScore) {
+      bestScore = score;
+      bestScoreElement.textContent = bestScore.toString();
+      localStorage.setItem(STORAGE_KEYS.BEST_SCORE, bestScore.toString());
+    }
+  }
+  
+  /**
+   * 检查游戏状态
+   */
+  function checkGameState() {
+    // 检查是否获胜
+    if (!hasWon) {
+      for (const tile of tiles) {
+        if (tile.value === WINNING_TILE) {
+          hasWon = true;
+          setTimeout(() => showWinMessage(), ANIMATION_DURATION + 100);
+          return;
+        }
+      }
+    }
+    
+    // 检查是否游戏结束
+    if (isGameOver()) {
+      setTimeout(() => showGameOverMessage(), ANIMATION_DURATION + 100);
+    }
+  }
+  
+  /**
+   * 检查游戏是否结束
+   */
+  function isGameOver(): boolean {
+    // 如果有空单元格,游戏未结束
+    for (let row = 0; row < BOARD_SIZE; row++) {
+      for (let col = 0; col < BOARD_SIZE; col++) {
+        if (board[row][col] === null) {
+          return false;
+        }
+      }
+    }
+    
+    // 检查是否可以合并
+    for (let row = 0; row < BOARD_SIZE; row++) {
+      for (let col = 0; col < BOARD_SIZE; col++) {
+        const current = board[row][col];
+        
+        // 检查右边
+        if (col < BOARD_SIZE - 1 && board[row][col + 1]?.value === current?.value) {
+          return false;
+        }
+        
+        // 检查下边
+        if (row < BOARD_SIZE - 1 && board[row + 1][col]?.value === current?.value) {
+          return false;
+        }
+      }
+    }
+    
+    return true;
+  }
+  
+  /**
+   * 显示获胜消息
+   */
+  function showWinMessage() {
+    alert('🎉 恭喜!你达到了 2048!');
+  }
+  
+  /**
+   * 显示游戏结束消息
+   */
+  function showGameOverMessage() {
+    alert('游戏结束! 最终分数: ' + score);
+  }
+  
+  /**
+   * 保存当前状态
+   */
+  function saveCurrentState() {
+    moveHistory.push({
+      board: JSON.parse(JSON.stringify(board)),
+      score
+    });
+    
+    // 限制历史记录长度
+    if (moveHistory.length > 20) {
+      moveHistory.shift();
+    }
+  }
+  
+  /**
+   * 撤销
+   */
+  function undo() {
+    if (moveHistory.length === 0 || isAnimating) return;
+    
+    // 保存当前状态到future
+    moveFuture.push({
+      board: JSON.parse(JSON.stringify(board)),
+      score
+    });
+    
+    // 恢复上一个状态
+    const previousState = moveHistory.pop()!;
+    board = previousState.board;
+    score = previousState.score;
+    
+    renderBoard();
+    updateScore();
+    updateUndoRedoButtons();
+    saveGameState();
+  }
+  
+  /**
+   * 重做
+   */
+  function redo() {
+    if (moveFuture.length === 0 || isAnimating) return;
+    
+    // 保存当前状态到history
+    moveHistory.push({
+      board: JSON.parse(JSON.stringify(board)),
+      score
+    });
+    
+    // 恢复下一个状态
+    const nextState = moveFuture.pop()!;
+    board = nextState.board;
+    score = nextState.score;
+    
+    renderBoard();
+    updateScore();
+    updateUndoRedoButtons();
+    saveGameState();
+  }
+  
+  /**
+   * 更新撤销/重做按钮状态
+   */
+  function updateUndoRedoButtons() {
+    undoButton.disabled = moveHistory.length === 0;
+    redoButton.disabled = moveFuture.length === 0;
+  }
+  
+  /**
+   * 保存游戏状态
+   */
+  function saveGameState() {
+    const gameState = {
+      board,
+      tiles,
+      score,
+      tileIdCounter
+    };
+    
+    localStorage.setItem(STORAGE_KEYS.GAME_STATE, JSON.stringify(gameState));
+    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(moveHistory));
+    localStorage.setItem(STORAGE_KEYS.FUTURE, JSON.stringify(moveFuture));
+  }
+  
+  /**
+   * 加载游戏状态
+   */
+  function loadGameState() {
+    // 加载最佳分数
+    const savedBestScore = localStorage.getItem(STORAGE_KEYS.BEST_SCORE);
+    if (savedBestScore) {
+      bestScore = parseInt(savedBestScore);
+      bestScoreElement.textContent = bestScore.toString();
+    }
+    
+    // 加载游戏状态
+    const savedState = localStorage.getItem(STORAGE_KEYS.GAME_STATE);
+    if (savedState) {
+      const gameState = JSON.parse(savedState);
+      board = gameState.board || createEmptyBoard();
+      tiles = gameState.tiles || [];
+      score = gameState.score || 0;
+      tileIdCounter = gameState.tileIdCounter || 0;
+    }
+    
+    // 加载历史记录
+    const savedHistory = localStorage.getItem(STORAGE_KEYS.HISTORY);
+    if (savedHistory) {
+      moveHistory = JSON.parse(savedHistory);
+    }
+    
+    const savedFuture = localStorage.getItem(STORAGE_KEYS.FUTURE);
+    if (savedFuture) {
+      moveFuture = JSON.parse(savedFuture);
+    }
+  }
+  
+  // 页面加载后初始化游戏
+  if (typeof window !== 'undefined') {
+    window.addEventListener('DOMContentLoaded', initGame);
+  }
+</script>

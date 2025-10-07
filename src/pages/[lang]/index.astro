@@ -1,0 +1,20 @@
+---
+import { languages } from '../../i18n';
+import Game from '../../components/Game.astro';
+import Layout from '../../layouts/Layout.astro';
+
+/**
+ * 静态生成所有支持的语言页面
+ */
+export function getStaticPaths() {
+  return Object.keys(languages).map(lang => ({
+    params: { lang }
+  }));
+}
+
+const { lang } = Astro.params;
+---
+
+<Layout lang={lang}>
+	<Game lang={lang} />
+</Layout>

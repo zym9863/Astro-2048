@@ -1,61 +1,68 @@
 ---
+import { defaultLang, t } from '../i18n';
+
+interface Props {
+	lang?: string;
+}
+
+const { lang = defaultLang } = Astro.props;
 ---
 
-  <section class="game" role="application" aria-label="2048 Game">
+  <section class="game" role="application" aria-label={t(lang, 'game.ariaLabels.game')}>
   <div class="game__header">
-    <h1 class="game__title">2048</h1>
+    <h1 class="game__title">{t(lang, 'game.title')}</h1>
     <div class="game__scores">
-      <div class="game__score" role="region" aria-label="Current Score">
-        <div class="game__score-title">SCORE</div>
+      <div class="game__score" role="region" aria-label={t(lang, 'game.ariaLabels.score')}>
+        <div class="game__score-title">{t(lang, 'game.score')}</div>
         <div class="game__score-value" aria-live="polite">0</div>
       </div>
-      <div class="game__score" role="region" aria-label="Best Score">
-        <div class="game__score-title">BEST</div>
+      <div class="game__score" role="region" aria-label={t(lang, 'game.ariaLabels.best')}>
+        <div class="game__score-title">{t(lang, 'game.best')}</div>
         <div class="game__best-score-value" aria-live="polite">0</div>
       </div>
     </div>
   </div>
   
   <div class="game__explanation">
-    <p>Join the numbers and get to the <strong>2048 tile!</strong></p>
+    <p set:html={t(lang, 'game.explanation')} />
   </div>
   
-  <div class="game__board" role="grid" aria-label="Game Board" aria-describedby="game-instructions">
+  <div class="game__board" role="grid" aria-label={t(lang, 'game.ariaLabels.board')} aria-describedby="game-instructions">
     <div class="game__board-row" id="row-0" role="row">
-      <div class="game__cell" role="gridcell" aria-label="Position 1,1"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 1,2"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 1,3"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 1,4"></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '1', col: '1'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '1', col: '2'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '1', col: '3'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '1', col: '4'})}></div>
     </div>
     <div class="game__board-row" id="row-1" role="row">
-      <div class="game__cell" role="gridcell" aria-label="Position 2,1"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 2,2"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 2,3"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 2,4"></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '2', col: '1'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '2', col: '2'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '2', col: '3'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '2', col: '4'})}></div>
     </div>
     <div class="game__board-row" id="row-2" role="row">
-      <div class="game__cell" role="gridcell" aria-label="Position 3,1"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 3,2"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 3,3"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 3,4"></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '3', col: '1'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '3', col: '2'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '3', col: '3'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '3', col: '4'})}></div>
     </div>
     <div class="game__board-row" id="row-3" role="row">
-      <div class="game__cell" role="gridcell" aria-label="Position 4,1"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 4,2"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 4,3"></div>
-      <div class="game__cell" role="gridcell" aria-label="Position 4,4"></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '4', col: '1'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '4', col: '2'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '4', col: '3'})}></div>
+      <div class="game__cell" role="gridcell" aria-label={t(lang, 'game.ariaLabels.position', {row: '4', col: '4'})}></div>
     </div>
   </div>
   
   <div id="game-instructions" class="game__explanation">
-    <p><strong>HOW TO PLAY:</strong> Use your <strong>arrow keys</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong></p>
-    <p><strong>Keyboard shortcuts:</strong> Ctrl+Z to undo, Ctrl+Y to redo. <strong>Mobile:</strong> Swipe to move tiles.</p>
+    <p><strong>{t(lang, 'game.howToPlay')}</strong> <span set:html={t(lang, 'game.howToPlayText')} /></p>
+    <p set:html={t(lang, 'game.shortcuts')} />
   </div>
   
   <div class="game__controls">
-    <button class="game__undo-button" disabled aria-label="Undo last move (Ctrl+Z)">Undo</button>
-    <button class="game__restart-button" aria-label="Start new game">New Game</button>
-    <button class="game__redo-button" disabled aria-label="Redo last undone move (Ctrl+Y)">Redo</button>
+    <button class="game__undo-button" disabled aria-label={t(lang, 'game.ariaLabels.undo')}>{t(lang, 'game.undo')}</button>
+    <button class="game__restart-button" aria-label={t(lang, 'game.ariaLabels.newGame')}>{t(lang, 'game.newGame')}</button>
+    <button class="game__redo-button" disabled aria-label={t(lang, 'game.ariaLabels.redo')}>{t(lang, 'game.redo')}</button>
   </div>
 
 <style>

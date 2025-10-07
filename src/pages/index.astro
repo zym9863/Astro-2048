@@ -1,8 +1,6 @@
 ---
-import Game from '../components/Game.astro';
-import Layout from '../layouts/Layout.astro';
----
+import { defaultLang } from '../i18n';
 
-<Layout>
-	<Game />
-</Layout>
+// 重定向到默认语言页面
+return Astro.redirect(`/${defaultLang}`);
+---

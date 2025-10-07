@@ -1,0 +1,35 @@
+{
+  "game": {
+    "title": "2048",
+    "score": "SCORE",
+    "best": "BEST",
+    "newGame": "New Game",
+    "undo": "Undo",
+    "redo": "Redo",
+    "explanation": "Join the numbers and get to the <strong>2048 tile!</strong>",
+    "howToPlay": "HOW TO PLAY:",
+    "howToPlayText": "Use your <strong>arrow keys</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong>",
+    "shortcuts": "<strong>Keyboard shortcuts:</strong> Ctrl+Z to undo, Ctrl+Y to redo. <strong>Mobile:</strong> Swipe to move tiles.",
+    "gameOver": "Game Over!",
+    "gameOverMessage": "No more moves available!",
+    "tryAgain": "Try Again",
+    "keepPlaying": "Keep Playing",
+    "youWin": "You Win!",
+    "youWinMessage": "Congratulations! You reached 2048!",
+    "ariaLabels": {
+      "game": "2048 Game",
+      "score": "Current Score",
+      "best": "Best Score",
+      "board": "Game Board",
+      "instructions": "Game Instructions",
+      "newGame": "Start new game",
+      "undo": "Undo last move (Ctrl+Z)",
+      "redo": "Redo last undone move (Ctrl+Y)",
+      "position": "Position {row},{col}"
+    }
+  },
+  "common": {
+    "language": "Language",
+    "switchLanguage": "Switch Language"
+  }
+}

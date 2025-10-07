@@ -22,24 +22,48 @@ A classic 2048 number puzzle game developed with the Astro framework.
 - ⌨️ Keyboard control (arrow keys)
 - 🔄 Restart the game anytime
 - 📊 Real-time score display
+- 🌍 **Multilingual support (Chinese/English)**
+- ↩️ **Undo/Redo functionality**
+- 💾 **Auto-save game progress**
+
+## 🌐 Internationalization Support
+
+This project provides a multilingual UI:
+- 🇨🇳 Chinese - visit `/zh`
+- 🇺🇸 English - visit `/en`
+
+A language switcher in the top-right corner lets you swap languages anytime. For detailed configuration and extension docs, see [I18N_README.md](I18N_README.md).
 
 ## 🚀 Project Structure
 
 ```text
 /
 ├── public/
-│   └── favicon.svg          # Website icon
+│   ├── favicon.svg          # Website icon
+│   ├── manifest.json        # PWA configuration
+│   ├── sw.js                # Service Worker
+│   └── icons/               # Icons in multiple sizes
 ├── src/
 │   ├── assets/
 │   │   ├── astro.svg        # Astro logo
 │   │   └── background.svg   # Background pattern
 │   ├── components/
-│   │   ├── Game.astro       # Main 2048 game component
+│   │   ├── Game.astro       # Main 2048 game component (i18n-ready)
 │   │   └── Welcome.astro    # Welcome component
+│   ├── i18n/                # Internationalization configuration
+│   │   ├── index.ts         # i18n utility functions
+│   │   ├── zh.json          # Chinese translations
+│   │   └── en.json          # English translations
 │   ├── layouts/
-│   │   └── Layout.astro     # Page layout component
-│   └── pages/
-│       └── index.astro      # Homepage
+│   │   └── Layout.astro     # Page layout component (with language switcher)
+│   ├── pages/
+│   │   ├── index.astro      # Homepage (redirects to default language)
+│   │   └── [lang]/          # Dynamic language routes
+│   │       └── index.astro  # Language-specific pages
+│   └── styles/              # Stylesheets
+│       ├── global.css       # Global styles
+│       ├── tiles.css        # Tile styles
+│       └── variables.css    # CSS variables
 ├── astro.config.mjs         # Astro config file
 ├── package.json             # Project dependencies and scripts
 └── tsconfig.json            # TypeScript config

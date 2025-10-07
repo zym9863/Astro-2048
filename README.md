@@ -21,27 +21,51 @@
 - ⌨️ 键盘控制（方向键）
 - 🔄 随时重新开始游戏
 - 📊 实时分数显示
+- 🌍 **多语言支持(中文/英文)**
+- ↩️ **撤销/重做功能**
+- 💾 **自动保存游戏进度**
+
+## 🌐 国际化支持
+
+本项目支持多语言界面:
+- 🇨🇳 中文 - 访问 `/zh`
+- 🇺🇸 English - 访问 `/en`
+
+右上角提供语言切换器,可随时切换界面语言。详细的国际化配置和扩展说明,请参阅 [I18N_README.md](I18N_README.md)。
 
 ## 🚀 项目结构
 
 ```text
 /
 ├── public/
-│   └── favicon.svg          # 网站图标
+│   ├── favicon.svg          # 网站图标
+│   ├── manifest.json        # PWA 配置
+│   ├── sw.js                # Service Worker
+│   └── icons/               # 各种尺寸的图标
 ├── src/
 │   ├── assets/
 │   │   ├── astro.svg        # Astro 标志
 │   │   └── background.svg   # 背景图案
 │   ├── components/
-│   │   ├── Game.astro       # 2048 游戏主组件
+│   │   ├── Game.astro       # 2048 游戏主组件(支持国际化)
 │   │   └── Welcome.astro    # 欢迎组件
+│   ├── i18n/                # 国际化配置
+│   │   ├── index.ts         # i18n 工具函数
+│   │   ├── zh.json          # 中文翻译
+│   │   └── en.json          # 英文翻译
 │   ├── layouts/
-│   │   └── Layout.astro     # 页面布局组件
-│   └── pages/
-│       └── index.astro      # 首页
+│   │   └── Layout.astro     # 页面布局组件(包含语言切换器)
+│   ├── pages/
+│   │   ├── index.astro      # 首页(重定向到默认语言)
+│   │   └── [lang]/          # 动态语言路由
+│   │       └── index.astro  # 语言版本页面
+│   └── styles/              # 样式文件
+│       ├── global.css       # 全局样式
+│       ├── tiles.css        # 方块样式
+│       └── variables.css    # CSS 变量
 ├── astro.config.mjs         # Astro 配置文件
 ├── package.json             # 项目依赖和脚本
-└── tsconfig.json           # TypeScript 配置
+└── tsconfig.json            # TypeScript 配置
 ```
 
 ### 核心文件说明
