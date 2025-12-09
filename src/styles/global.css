@@ -63,6 +63,10 @@ body {
   position: relative;
 }
 
+[data-theme='dark'] body {
+  background: var(--color-background);
+}
+
 /* Optional: Add a subtle pattern overlay */
 body::before {
   content: '';
